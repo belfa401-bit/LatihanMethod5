@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.Design;
 using System.Threading.Channels;
-
 string Pilihan, Ulang;
 decimal Hasil;
 
@@ -52,7 +51,18 @@ while (true)
         Console.Write("Masukkan IDR: ");
         decimal IDR = decimal.Parse(Console.ReadLine());
 
-        Hasil = KonversiMataUang(IDR);
+        Console.WriteLine("Nilai Rate Saat Ini Rp 16000. Tekan 'Y' Jika Ingin Mengubah Rate: ");
+        Pilihan = Console.ReadLine();
+        if (Pilihan.ToUpper() == "Y")
+        {
+            Console.Write("Rate Yang Diinginkan: Rp ");
+            decimal rate = decimal.Parse(Console.ReadLine());
+
+            Hasil = KonversiMataUang(IDR, rate);
+        }
+        else
+
+            Hasil = KonversiMataUang(IDR);
         Console.WriteLine($"Hasil: {Hasil} USD");
     }
     else if (Pilihan == "4")
